@@ -1,0 +1,19 @@
+{
+  "name": "liars-tavern-fan-game",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "《骗子酒馆》非官方同人网页小游戏：暗牌与骰子吹牛，本地/联机对战",
+  "scripts": {
+    "vendor": "node scripts/copy-vendor.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:net": "node tests/net-smoke.mjs",
+    "serve": "node scripts/dev-server.mjs"
+  },
+  "dependencies": {
+    "mqtt": "^5.18.1"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.56.1"
+  }
+}

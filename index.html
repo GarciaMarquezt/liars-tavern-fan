@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#120c0a">
+  <meta name="description" content="骗子酒馆——非官方同人网页小游戏。选角色、开房间邀请好友，玩暗牌吹牛或骰子吹牛，靠表情、亮牌和音效分输赢。">
+  <title>骗子酒馆 · 非官方同人网页小游戏</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app" class="app" data-screen="landing">
+    <div class="global-grain" aria-hidden="true"></div>
+
+    <header class="app-header" id="app-header">
+      <button class="brand" id="brand-btn" type="button" aria-label="骗子酒馆 · 回到门口">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 44 44"><rect x="3" y="3" width="38" height="38" rx="12" fill="#2a1812"/><path d="M11 13 Q22 8 33 13 L33 25 Q33 35 22 37 Q11 35 11 25 Z" fill="#f0b35a"/><path d="M16 21 l4 2.5 -4 2.5 Z M28 21 l-4 2.5 4 2.5 Z" fill="#2a1812"/><path d="M18 30 Q22 27 26 30" fill="none" stroke="#2a1812" stroke-width="2" stroke-linecap="round"/></svg>
+        </span>
+        <span class="brand-text"><b>骗子酒馆</b><small>非官方同人酒局</small></span>
+      </button>
+      <div class="header-center" id="header-center"></div>
+      <div class="header-actions">
+        <button class="icon-btn" id="btn-sound" type="button" aria-pressed="true" title="声音开关">
+          <span class="ico" id="sound-ico" aria-hidden="true"></span>
+          <span class="btn-label" id="sound-label">音效 开</span>
+        </button>
+        <button class="icon-btn" id="btn-rules" type="button" title="玩法说明">
+          <span class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 4.5 h10 a3 3 0 0 1 3 3 V20 H8 a3 3 0 0 1 -3 -3 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M5 17 a3 3 0 0 1 3 -3 h10 M9 8.5 h5 M9 12 h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </span>
+          <span class="btn-label">玩法</span>
+        </button>
+        <button class="icon-btn icon-btn-exit" id="btn-exit" type="button" title="离开当前酒局" hidden>
+          <span class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M10 5 H6 a2 2 0 0 0 -2 2 v10 a2 2 0 0 0 2 2 h4 M15 8 l4 4 -4 4 M19 12 H9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="btn-label" id="exit-label">退出</span>
+        </button>
+      </div>
+    </header>
+
+    <div id="conn-banner" class="conn-banner" role="status" hidden></div>
+
+    <main id="screens">
+      <!-- ============================== 首页 / 入座 ============================== -->
+      <section id="screen-landing" class="screen landing" aria-label="骗子酒馆首页">
+        <div class="landing-bg" aria-hidden="true">
+          <div class="tavern-window">
+            <div class="window-moon"></div>
+            <div class="window-bars"></div>
+            <div class="window-glow"></div>
+          </div>
+          <div class="tavern-shelf shelf-one">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <div class="tavern-shelf shelf-two">
+            <i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <div class="tavern-lamp lamp-one"><span></span></div>
+          <div class="tavern-lamp lamp-two"><span></span></div>
+          <div class="tavern-table"></div>
+          <div class="scene-vignette"></div>
+        </div>
+
+        <div class="landing-inner">
+          <section class="hero">
+            <div class="hero-badge"><span class="badge-dot"></span>非官方同人 · 不卖真酒，只卖破绽</div>
+            <h1 class="hero-title" aria-label="骗子酒馆">
+              <span class="title-main">骗子</span><span class="title-accent">酒馆</span>
+              <span class="title-seal" aria-hidden="true">同人</span>
+            </h1>
+            <div class="hero-sub">
+              <span class="hero-en">LIAR'S TAVERN</span>
+              <span class="hero-sep">/</span>
+              <span class="hero-tag">暗牌 · 骰子 · 吹牛大会</span>
+            </div>
+            <p class="hero-desc">灯还亮着，酒还温着。<br>只是没人保证，桌上哪句话是真的。</p>
+            <div class="hero-lineup" id="hero-lineup" aria-hidden="true"></div>
+            <ul class="hero-points" aria-label="游戏特色">
+              <li><b>2–5 人</b><span>好友开黑，或与电脑酒客单挑</span></li>
+              <li><b>两种玩法</b><span>暗牌吹牛、骰盅叫点，一局上头</span></li>
+              <li><b>0 安装</b><span>手机、平板、电脑打开就能玩</span></li>
+            </ul>
+          </section>
+
+          <section class="setup-panel" aria-labelledby="setup-title">
+            <div class="panel-head">
+              <div>
+                <p class="kicker">今晚怎么喝？</p>
+                <h2 id="setup-title">挑个位置坐下</h2>
+              </div>
+              <span class="panel-ornament" aria-hidden="true">♠</span>
+            </div>
+
+            <div class="entry-tabs" role="tablist" aria-label="入座方式">
+              <button type="button" class="entry-tab is-active" data-entry="local" role="tab" aria-selected="true">
+                <span class="tab-title">单人开局</span><small>和电脑喝</small>
+              </button>
+              <button type="button" class="entry-tab" data-entry="host" role="tab" aria-selected="false">
+                <span class="tab-title">创建房间</span><small>邀请好友</small>
+              </button>
+              <button type="button" class="entry-tab" data-entry="guest" role="tab" aria-selected="false">
+                <span class="tab-title">加入房间</span><small>输入房间码</small>
+              </button>
+            </div>
+
+            <form id="setup-form" novalidate autocomplete="off">
+              <div class="form-row">
+                <label for="input-name">你的称呼</label>
+                <div class="input-wrap">
+                  <input id="input-name" name="name" type="text" maxlength="10" placeholder="酒客" autocomplete="off" spellcheck="false" aria-describedby="name-error">
+                  <span class="input-count" id="name-count">0/10</span>
+                </div>
+              </div>
+
+              <div class="field-head">
+                <span class="field-label">挑一个角色</span>
+                <span class="field-hint">每人一个 · 先到先得</span>
+              </div>
+              <div id="char-picker" class="char-picker" role="radiogroup" aria-label="选择角色"></div>
+              <p id="char-blurb" class="char-blurb"></p>
+
+              <div id="room-options">
+                <div class="option-block">
+                  <span class="option-label">玩法</span>
+                  <div class="segmented" id="mode-picker" role="radiogroup" aria-label="选择玩法">
+                    <button type="button" class="seg-btn is-active" data-mode="cards" role="radio" aria-checked="true">
+                      <b>暗牌 · 吹牛皮</b><small>扣牌叫数，抓人撒谎</small>
+                    </button>
+                    <button type="button" class="seg-btn" data-mode="dice" role="radio" aria-checked="false">
+                      <b>骰子 · 吹牛</b><small>摇盅叫点，1 点万能</small>
+                    </button>
+                  </div>
+                </div>
+                <div class="option-block option-count">
+                  <div>
+                    <span class="option-label">人数</span>
+                    <span class="option-hint" id="count-hint">你 + 2 位电脑</span>
+                  </div>
+                  <div class="count-stepper" role="group" aria-label="玩家人数">
+                    <button type="button" id="count-minus" aria-label="减少一位玩家">−</button>
+                    <output id="count-value" aria-live="polite">3</output>
+                    <button type="button" id="count-plus" aria-label="增加一位玩家">+</button>
+                  </div>
+                </div>
+              </div>
+
+              <div id="guest-room-field" class="guest-room-field" hidden>
+                <label for="input-room">房间码</label>
+                <input id="input-room" class="room-code-input" type="text" maxlength="5" placeholder="K7M2Q" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="room-hint">
+                <p class="field-hint" id="room-hint">向房主要 5 位房间码；从邀请链接进来会自动填好。</p>
+              </div>
+
+              <p id="setup-error" class="form-error" role="alert" hidden></p>
+
+              <button type="submit" class="btn btn-primary btn-enter" id="btn-enter">
+                <span class="btn-main" id="btn-enter-main">入座开局</span>
+                <span class="btn-sub" id="btn-enter-sub">与电脑酒客对战 · 完全离线</span>
+              </button>
+              <p class="setup-foot" id="setup-foot">单人局完全离线；线上酒局由房主设备托管牌局，通过公共加密通道同步，无需注册。</p>
+            </form>
+          </section>
+        </div>
+        <footer class="landing-footer">非官方同人作品 · 与任何商业游戏及原作无关 · 免费游玩，不涉及真实交易</footer>
+      </section>
+
+      <!-- ============================== 线上大厅 ============================== -->
+      <section id="screen-lobby" class="screen lobby" aria-label="线上酒局大厅" hidden>
+        <div class="lobby-wrap">
+          <div class="lobby-heading">
+            <p class="kicker">线上酒局 · 等人入座</p>
+            <h2>把门牌递给你朋友</h2>
+            <p class="lobby-lede">好友打开邀请链接，或在首页选「加入房间」输入房间码，就能坐进来。坐满后由房主开局。</p>
+          </div>
+
+          <div class="lobby-grid">
+            <section class="invite-card" aria-label="邀请信息">
+              <span class="card-eyebrow">房间码 · 点一下复制</span>
+              <button type="button" class="room-code" id="lobby-room-code" title="复制房间码">K7M2Q</button>
+              <label class="sr-only" for="lobby-invite-link">邀请链接</label>
+              <div class="invite-link-row">
+                <input id="lobby-invite-link" type="text" readonly spellcheck="false">
+                <button type="button" class="btn btn-gold" id="btn-copy-invite">复制邀请链接</button>
+              </div>
+              <p class="invite-hint" id="lobby-invite-hint">好友点开链接，选个角色就能入座。链接在电脑浏览器里打开最稳。</p>
+              <div class="lobby-channel">
+                <span class="pulse-dot" id="lobby-channel-dot"></span>
+                <span id="lobby-channel-text">联机通道在线</span>
+              </div>
+              <p class="host-warning">牌局托管在房主这台设备上，开局后请别关闭或刷新页面；可以把本页留在后台。</p>
+            </section>
+
+            <section class="seats-card" aria-label="座位与设置">
+              <div class="seats-head">
+                <div>
+                  <span class="card-eyebrow">已入座</span>
+                  <h3 id="lobby-seat-title">1 / 3 位</h3>
+                </div>
+                <span class="lobby-status" id="lobby-status">等人来</span>
+              </div>
+              <div id="lobby-seats" class="lobby-seats"></div>
+              <div id="lobby-host-controls" class="lobby-controls" hidden></div>
+              <div id="lobby-guest-note" class="lobby-guest-note" hidden></div>
+              <div id="lobby-start-wrap" class="lobby-start-wrap"></div>
+            </section>
+          </div>
+
+          <div class="lobby-tips">
+            <div><b>暗牌怎么玩</b><span>扣 1–3 张牌，吹场上共有几张目标牌；不信就拍桌质疑，翻开全部暗牌验真。</span></div>
+            <div><b>骰子怎么玩</b><span>摇 5 颗骰子，轮流叫“至少 N 个几点”；1 点算万能，开盅不够数的人喝罚酒。</span></div>
+            <div><b>掉线怎么办</b><span>开局后有人掉线，电脑会临时接管他的回合；重连或刷新可回到原座位。</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== 牌桌 ============================== -->
+      <section id="screen-game" class="screen game" aria-label="牌桌" hidden>
+        <div class="game-shell" id="game-shell">
+          <aside class="game-side-left">
+            <div class="brief-card" id="game-brief"></div>
+            <section class="log-card" aria-label="酒馆传闻">
+              <div class="log-head"><span>酒馆传闻</span><i class="live-dot" aria-hidden="true"></i></div>
+              <ul id="game-log" class="game-log"></ul>
+            </section>
+          </aside>
+          <section class="table-col" aria-label="牌桌中央">
+            <div class="table-arena" id="table-arena">
+              <div class="arena-glow" aria-hidden="true"></div>
+              <div id="opponents-row" class="opponents-row"></div>
+              <div id="table-center" class="table-center"></div>
+              <div id="table-ribbon" class="table-ribbon" aria-live="polite"></div>
+            </div>
+          </section>
+          <aside class="player-dock" id="player-dock" aria-label="你的手牌与操作"></aside>
+        </div>
+      </section>
+    </main>
+
+    <div id="boot-layer" class="boot-layer" hidden>
+      <div class="boot-box">
+        <div class="boot-spinner" aria-hidden="true"><span></span><span></span><span></span></div>
+        <p id="boot-text">正在推开酒馆的门…</p>
+        <small id="boot-sub">线上联机正在连接公共加密通道</small>
+      </div>
+    </div>
+
+    <div id="overlay-root" class="overlay-root" hidden></div>
+    <div id="modal-root" class="modal-root" hidden></div>
+    <div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="false"></div>
+  </div>
+
+  <noscript>
+    <div style="padding:24px;color:#f3e3c3;background:#120c0a;font-family:sans-serif">骗子酒馆需要启用 JavaScript 才能入座。</div>
+  </noscript>
+
+  <script src="vendor/mqtt.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
